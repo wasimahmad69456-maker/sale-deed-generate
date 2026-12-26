@@ -1,0 +1,240 @@
+
+:root {
+    --gold: #c5a66b;
+    --green: #234b39;
+    --deep-green: #17382b;
+    --cream: #faf6ed;
+    --text: #283b31;
+}
+
+/* LIGHT CINEMATIC ANIMATED BACKGROUND */
+.stApp {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(238, 211, 157, 0.65),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            rgba(177, 207, 182, 0.60),
+            transparent 45%
+        ),
+        linear-gradient(
+            125deg,
+            #fbf7ee,
+            #e8efe5,
+            #f4ead9,
+            #e5eee5,
+            #faf5e9
+        );
+    background-size: 200% 200%;
+    animation: cinematicMove 18s ease-in-out infinite;
+    color: var(--text);
+}
+
+/* SLOW MOVING CINEMATIC LIGHT */
+@keyframes cinematicMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* TRANSPARENT TOP HEADER */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: transparent;
+}
+
+/* MAIN WEBSITE WIDTH */
+.block-container {
+    max-width: 1120px;
+    padding: 2rem 1.5rem 3rem;
+}
+
+/* MAIN TITLE */
+h1 {
+    color: #214632 !important;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 14px rgba(197, 166, 107, 0.18);
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--gold);
+}
+
+/* SECTION HEADINGS */
+h2 {
+    color: #28543e !important;
+    font-size: 1.55rem !important;
+    font-weight: 750 !important;
+}
+
+h3 {
+    color: #28543e !important;
+    font-size: 1.50rem !important;
+    font-weight: 700 !important;
+}
+
+/* LUXURY FORM CARD */
+[data-testid="stForm"] {
+    background: rgba(255, 253, 247, 0.94);
+    color: var(--text);
+    border: 1px solid rgba(197, 166, 107, 0.85);
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow:
+        0 18px 50px rgba(42, 65, 48, 0.10),
+        0 0 22px rgba(197, 166, 107, 0.12);
+}
+
+/* FIELD LABELS */
+[data-testid="stWidgetLabel"] p {
+    color: #294a38 !important;
+    font-size: 1rem !important;
+    font-weight: 650 !important;
+}
+
+/* INPUT BOXES */
+.stTextInput input,
+.stTextArea textarea,
+.stNumberInput input,
+.stDateInput input {
+    background: #fffefa !important;
+    color: #263b30 !important;
+    border: 1px solid #d8c9a9 !important;
+    border-radius: 10px !important;
+    min-height: 44px;
+    font-size: 2rem !important;
+}
+
+/* INPUT FOCUS */
+.stTextInput input:focus,
+.stTextArea textarea:focus,
+.stNumberInput input:focus,
+.stDateInput input:focus {
+    border-color: #bd9a56 !important;
+    box-shadow: 0 0 0 2px rgba(197, 166, 107, 0.18) !important;
+}
+
+/* LUXURY BUTTONS */
+.stButton button,
+.stFormSubmitButton button,
+.stDownloadButton button {
+    background: linear-gradient(
+        120deg,
+        #315e45,
+        #17382b
+    ) !important;
+    color: #fffaf0 !important;
+    border: 1px solid #c5a66b !important;
+    border-radius: 11px !important;
+    min-height: 47px;
+    padding: 0.65rem 1.2rem;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease;
+}
+
+/* BUTTON HOVER EFFECT */
+.stButton button:hover,
+.stFormSubmitButton button:hover,
+.stDownloadButton button:hover {
+    background: linear-gradient(
+        120deg,
+        #d9bd82,
+        #f1e0b9
+    ) !important;
+    color: #17382b !important;
+    border-color: #ad8c4c !important;
+    box-shadow: 0 5px 20px rgba(173, 140, 76, 0.22);
+    transform: translateY(-1px);
+}
+
+/* NORMAL TEXT */
+.stApp p,
+.stApp li {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #34463a;
+}
+
+/* DIVIDER */
+hr {
+    border-color: rgba(197, 166, 107, 0.65) !important;
+}
+
+/* ALERT BOXES */
+[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+/* LAPTOP AND TABLET */
+@media (min-width: 641px) {
+    .block-container {
+        padding-top: 2.2rem;
+    }
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+@media (max-width: 640px) {
+    .block-container {
+        padding: 1.1rem 0.75rem 2rem;
+    }
+
+    h1 {
+        font-size: 1.80rem !important;
+    }
+
+    h2 {
+        font-size: 1.5rem !important;
+    }
+
+    h3 {
+        font-size: 1.15rem !important;
+    }
+
+    [data-testid="stForm"] {
+        padding: 15px;
+        border-radius: 15px;
+    }
+
+    [data-testid="stWidgetLabel"] p {
+        font-size: 0.98rem !important;
+    }
+
+    .stTextInput input,
+    .stTextArea textarea,
+    .stNumberInput input,
+    .stDateInput input {
+        font-size: 16px !important;
+    }
+
+    .stButton button,
+    .stFormSubmitButton button,
+    .stDownloadButton button {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY: REDUCE MOTION IF REQUESTED */
+@media (prefers-reduced-motion: reduce) {
+    .stApp {
+        animation: none;
+    }
+
+    .stButton button,
+    .stFormSubmitButton button,
+    .stDownloadButton button {
+        transition: none;
+    }
+}
